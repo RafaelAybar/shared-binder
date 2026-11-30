@@ -25,6 +25,13 @@ permissions:
 
 jobs:
   sonarqube:
+    # GitHub no da los secretos de Actions a los pull requests de Dependabot ni a los de forks.
+    # Sin SONAR_TOKEN, el análisis falla con «Not authorized or organization not found». Esos
+    # cambios se analizan al llegar a main.
+    if: >-
+      github.event_name == 'push' ||
+      (github.actor != 'dependabot[bot]' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
 
     steps:

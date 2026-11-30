@@ -3,16 +3,14 @@
 Tablas del catálogo de cartas y de los jugadores. Hay de tres tipos:
 
 - **Las crea el ETL** a partir de [`python-scripts/esquema.sql`](../../python-scripts/esquema.sql): `mtg_sets` y `mtg_cards`.
-- **La crea Laravel**: `usuarios`, en la migración `0001_01_01_000000_create_users_table.php`,
-  que hoy la crea con el nombre `users`. Como la base de datos todavía no existe, esa migración
-  se cambia directamente, sin añadir otra: la tabla pasa a llamarse `usuarios`, `name` pasa a
-  `nombre`, se añaden `apellidos`, `nombre_usuario` y `es_administrador`, las fechas son
-  `timestamptz` y `email` usa la colación `ignora_mayusculas` (ver
-  [Decisiones de diseño](#decisiones-de-diseño)). Si ya tienes una base de datos local de una
-  puesta en marcha anterior, `php artisan migrate` no aplica el cambio, porque da la migración
-  por ejecutada. Hay que recrearla con `php artisan migrate:fresh` y volver a
-  [lanzar el ETL](../procesos/ejecucion-proyecto.md#lanzar-el-etl), porque `migrate:fresh`
-  también borra el catálogo.
+- **La crea Laravel**: `usuarios`, en la migración `0001_01_01_000000_create_users_table.php`.
+  Es la tabla `users` de Laravel adaptada: `name` pasa a `nombre`, se añaden `apellidos`,
+  `nombre_usuario` y `es_administrador`, las fechas son `timestamptz`, y `email` y
+  `nombre_usuario` usan la colación `ignora_mayusculas` (ver
+  [Decisiones de diseño](#decisiones-de-diseño)). Como la base de datos no está desplegada, la
+  migración se cambió directamente, sin añadir otra. Si tu base de datos local es anterior al
+  cambio, `php artisan migrate` no lo aplica, porque da la migración por ejecutada; ver
+  [Pasar de `users` a `usuarios`](../procesos/autenticacion.md#pasar-de-users-a-usuarios).
 - **Propuestas, todavía sin migración**: el resto.
 
 Cada juego tiene su propio catálogo, con los ids de su fuente (en Magic, el uuid de Scryfall).
@@ -45,10 +43,10 @@ erDiagram
         timestamptz email_verified_at "obligatorio para firmar"
         timestamptz created_at
         timestamptz updated_at
-        boolean es_administrador "puede borrar cuentas; el primero se marca a mano (falta añadirla)"
+        boolean es_administrador "puede borrar cuentas; el primero se marca a mano"
         text nombre "antes name"
-        text apellidos "falta añadirla"
-        text nombre_usuario UK "nick para pedir préstamos, sin distinguir mayúsculas (falta añadirla)"
+        text apellidos
+        text nombre_usuario UK "nick para pedir préstamos, sin distinguir mayúsculas"
         text email UK "sin distinguir mayúsculas"
         text password
         text remember_token
@@ -442,9 +440,9 @@ y eso es justo lo que necesita un testigo del pacto.
 ### Las fechas son `timestamptz`
 
 Las tablas del ETL usan `timestamptz`. En cambio, `$table->timestamps()` de Laravel crea en
-PostgreSQL columnas `timestamp without time zone`, como las que crea hoy la migración de
-`users`. Las tablas de los jugadores usan `$table->timestampsTz()` y `$table->timestampTz()`,
-y la migración de `usuarios` se cambia para usarlas también.
+PostgreSQL columnas `timestamp without time zone`. Las tablas de los jugadores, `usuarios`
+incluida, usan `$table->timestampsTz()` y `$table->timestampTz()`. Las tablas internas de
+Laravel (`sessions`, `password_reset_tokens`…) se quedan como las crea el framework.
 
 La conexión `pgsql` de `config/database.php` fija además `'timezone' => 'UTC'`. Laravel envía
 las fechas sin zona horaria y PostgreSQL las interpreta en la zona de la sesión. Sin esa

@@ -223,6 +223,8 @@ mano.
 | `password authentication failed for user "test-user"` | `DB_PASSWORD` no coincide con `POSTGRES_PASSWORD` | Copia el valor. Cambiar `POSTGRES_PASSWORD` después del primer arranque no cambia la contraseña: solo se aplica al crear la base de datos |
 | Página en blanco y errores al cargar recursos de `localhost:5173` | Quedó `public/hot` de un Vite cerrado a la fuerza | `rm shared-binder/public/hot`, o arranca `composer dev` |
 | `Vite manifest not found` | Ni Vite está en marcha ni el frontend está compilado | `composer dev`, o `npm run build` en `shared-binder/` |
+| No llega el correo para confirmar la cuenta o cambiar la contraseña | En local los correos no se envían (`MAIL_MAILER=log`) | Busca el enlace en `shared-binder/storage/logs/laravel.log` (ver [Los correos en local](autenticacion.md#los-correos-en-local)) |
+| `relation "usuarios" does not exist` | La base de datos local es anterior a la tabla `usuarios` | Ver [Pasar de `users` a `usuarios`](autenticacion.md#pasar-de-users-a-usuarios) |
 | La base de datos está vacía al arrancar | Se paró con `down -v`, o el contenedor se creó con el montaje antiguo (`/var/lib/postgresql/19/data`), que dejaba los datos en un volumen anónimo | `docker compose --profile db down` y `up -d` para usar el montaje actual, y después `php artisan migrate` y la carga inicial del ETL |
 | ETL: `Falta la variable de entorno obligatoria PG_…` | Las variables no están exportadas en esa terminal | Exporta las variables `PG_*` |
 | ETL: `CERTIFICATE_VERIFY_FAILED` | Python de python.org en macOS | Ver la nota de macOS en la [documentación de la ingesta](ingesta.md) |

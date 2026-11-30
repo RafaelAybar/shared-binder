@@ -16,8 +16,11 @@ enum MtgRarity: string
     public function label(): string
     {
         return match ($this) {
-            self::Mythic => 'Mythic rare',
-            default => ucfirst($this->value),
+            self::Common => 'Común',
+            self::Uncommon => 'Infrecuente',
+            self::Rare => 'Rara',
+            self::Mythic => 'Rara mítica',
+            self::Special => 'Especial',
         };
     }
 }

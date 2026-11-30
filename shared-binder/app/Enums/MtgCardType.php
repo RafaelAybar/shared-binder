@@ -3,7 +3,8 @@
 namespace App\Enums;
 
 /**
- * Cada valor se busca tal cual, con mayúscula, en mtg_cards.type_line.
+ * Cada valor se busca tal cual, con mayúscula, en mtg_cards.type_line, que está en inglés en
+ * todos los idiomas. La etiqueta es el nombre del tipo en las cartas en español.
  */
 enum MtgCardType: string
 {
@@ -20,6 +21,17 @@ enum MtgCardType: string
 
     public function label(): string
     {
-        return $this->value;
+        return match ($this) {
+            self::Artifact => 'Artefacto',
+            self::Battle => 'Batalla',
+            self::Creature => 'Criatura',
+            self::Enchantment => 'Encantamiento',
+            self::Instant => 'Instantáneo',
+            self::Kindred => 'Afín',
+            self::Land => 'Tierra',
+            self::Planeswalker => 'Planeswalker',
+            self::Sorcery => 'Conjuro',
+            self::Token => 'Ficha',
+        };
     }
 }

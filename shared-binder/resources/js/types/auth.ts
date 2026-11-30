@@ -1,14 +1,12 @@
+// Lo que comparte HandleInertiaRequests::share(), no el modelo entero.
 export type User = {
     id: number;
-    name: string;
+    nombre: string;
+    nombre_usuario: string;
     email: string;
-    avatar?: string;
     email_verified_at: string | null;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown;
 };
 
 export type Auth = {
-    user: User;
+    user: User | null;
 };

@@ -24,6 +24,10 @@ El workflow `.github/workflows/sonarqube.yml` lo lanza en cada push a `main` y e
 request que cambie alguno de esos ficheros o la configuración, que está en
 `sonar-project.properties`.
 
+Los pull requests de Dependabot y los de forks no se analizan: GitHub no les da los secretos
+de Actions, y sin `SONAR_TOKEN` el análisis falla con `Not authorized or organization not
+found`. El job sale como omitido (*skipped*), y el cambio se analiza al llegar a `main`.
+
 ## Qué no se analiza
 
 - El SQL, como `python-scripts/esquema.sql`.
@@ -46,3 +50,7 @@ Se hace una sola vez, con el repositorio ya importado en SonarQube Cloud:
    repositorio con el nombre `SONAR_TOKEN` (**Settings → Secrets and variables → Actions**).
 3. Comprueba que `sonar.organization` y `sonar.projectKey` de `sonar-project.properties`
    coinciden con los de la página **Information** del proyecto.
+
+Si un push a `main` falla con `Not authorized or organization not found`, el problema es el
+token: no está en los secretos, ha caducado o se ha revocado. Crea otro (paso 2). Si no, revisa
+`sonar.organization` (paso 3).

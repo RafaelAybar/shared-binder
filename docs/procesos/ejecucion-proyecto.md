@@ -63,8 +63,8 @@ Solo hace falta la primera vez, o después de vaciar la base de datos.
 
    Ejecuta `composer install`, `php artisan key:generate`, `php artisan migrate --force`,
    `npm install --ignore-scripts` y `npm run build`. No lo uses para el arranque diario:
-   `key:generate` sustituye `APP_KEY` cada vez, lo que invalida las sesiones y los datos
-   cifrados.
+   `key:generate` sustituye `APP_KEY` cada vez, lo que invalida las sesiones y deja ilegibles
+   el nombre y los apellidos de las cuentas que ya existan.
 
 4. Prepara el entorno de Python del ETL (en la raíz del repositorio):
 

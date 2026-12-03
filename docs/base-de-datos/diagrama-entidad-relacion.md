@@ -44,8 +44,8 @@ erDiagram
         timestamptz created_at
         timestamptz updated_at
         boolean es_administrador "puede borrar cuentas; el primero se marca a mano"
-        text nombre "antes name"
-        text apellidos
+        text nombre "antes name; cifrado"
+        text apellidos "cifrado"
         text nombre_usuario UK "nick para pedir préstamos, sin distinguir mayúsculas"
         text email UK "sin distinguir mayúsculas"
         text password
@@ -503,6 +503,34 @@ Los demás jugadores solo lo ven si la carpeta es pública (ver
 pero siempre aparece en los PDF de los préstamos de ese juego. La restricción única sí deja
 saber que un ID ya está registrado aunque su carpeta sea privada: el mensaje de error dice solo
 que ese ID no se puede usar, sin decir de quién es.
+
+### El nombre y los apellidos se guardan cifrados
+
+`usuarios.nombre` y `usuarios.apellidos` los cifra Laravel con el cast `encrypted` del modelo
+`User` (AES-256 con `APP_KEY`). Quien consiga una copia de la base de datos (un volcado, una
+copia de seguridad, una inyección SQL) ve texto cifrado. La aplicación los lee descifrados,
+como cualquier otra columna.
+
+Se cifran en Laravel y no en PostgreSQL con `pgcrypto`: la clave tendría que ir en cada
+consulta, así que acabaría en los registros del servidor y en `pg_stat_statements`, y quien
+controlara la base de datos podría descifrar.
+
+El correo, el nombre de usuario y el ID de jugador no se cifran. El cifrado da un texto
+distinto cada vez, así que con ellos no funcionarían la restricción única ni las búsquedas sin
+distinguir mayúsculas (ver
+[El correo, el usuario y el ID de jugador no distinguen mayúsculas](#el-correo-el-usuario-y-el-id-de-jugador-no-distinguen-mayúsculas)).
+El inicio de sesión, la recuperación de la contraseña y la confirmación del correo de Fortify
+buscan la cuenta por el correo. El nombre de usuario y el ID de jugador, además, los ven otros
+jugadores.
+
+Consecuencias:
+
+- No se puede buscar, filtrar ni ordenar por nombre o apellidos en SQL. Hoy nada lo hace: a la
+  otra parte de un préstamo se la busca por su nombre de usuario.
+- Sin `APP_KEY` no se pueden leer. Para cambiarla, la anterior se deja en `APP_PREVIOUS_KEYS`,
+  y Laravel sigue leyendo con ella lo que se cifró antes.
+- Los PDF de los préstamos llevan el nombre y los apellidos sin cifrar. Este cifrado no los
+  protege: depende de dónde se guarden los ficheros.
 
 ### El jugador decide si su carpeta es pública
 

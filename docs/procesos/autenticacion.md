@@ -28,7 +28,9 @@ Con la sesión iniciada, el enlace lleva a `/cards` y la contraseña no cambia.
 Se piden nombre, apellidos, nombre de usuario, correo y contraseña. Lo valida
 `app/Actions/Fortify/CreateNewUser.php`:
 
-- **Nombre y apellidos**: obligatorios, porque aparecen en los PDF de los préstamos.
+- **Nombre y apellidos**: obligatorios, porque aparecen en los PDF de los préstamos. Se
+  guardan cifrados (ver
+  [El nombre y los apellidos se guardan cifrados](../base-de-datos/diagrama-entidad-relacion.md#el-nombre-y-los-apellidos-se-guardan-cifrados)).
 - **Nombre de usuario**: de 3 a 30 caracteres, solo letras latinas (con tilde o sin ella),
   números, guiones y guiones bajos. Es único sin distinguir mayúsculas: si existe `ana`, nadie
   puede registrar `Ana`. Las tildes sí cuentan: `jose` y `josé` son usuarios distintos.

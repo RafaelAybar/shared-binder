@@ -41,6 +41,8 @@ class User extends Authenticatable implements MustVerifyEmail
     protected function casts(): array
     {
         return [
+            'nombre' => 'encrypted',
+            'apellidos' => 'encrypted',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'es_administrador' => 'boolean',

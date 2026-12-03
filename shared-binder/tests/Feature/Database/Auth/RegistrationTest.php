@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 
@@ -27,6 +28,14 @@ test('new users can register', function () {
         ->and($user->es_administrador)->toBeFalse()
         ->and($user->email_verified_at)->toBeNull();
     Notification::assertSentTo($user, VerifyEmail::class);
+});
+
+test('the name and surnames are stored encrypted', function () {
+    $this->post(route('register.store'), REGISTRATION_FORM);
+
+    $row = DB::table('usuarios')->sole();
+    expect(Crypt::decryptString($row->nombre))->toBe('Ana')
+        ->and(Crypt::decryptString($row->apellidos))->toBe('García López');
 });
 
 // El correo guardado lleva mayúsculas porque Fortify pasa a minúsculas el que se envía: al

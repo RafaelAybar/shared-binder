@@ -38,6 +38,12 @@ test('the name and surnames are stored encrypted', function () {
         ->and(Crypt::decryptString($row->apellidos))->toBe('García López');
 });
 
+test('the password is hashed with Argon2id', function () {
+    $this->post(route('register.store'), REGISTRATION_FORM);
+
+    expect(password_get_info(User::sole()->password)['algoName'])->toBe('argon2id');
+});
+
 // El correo guardado lleva mayúsculas porque Fortify pasa a minúsculas el que se envía: al
 // revés, coincidirían byte a byte y la prueba pasaría también sin la colación.
 test('the username and the email cannot repeat changing the case', function (string $field, string $taken, string $value, string $message) {

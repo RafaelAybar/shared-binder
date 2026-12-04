@@ -45,7 +45,10 @@ Se piden nombre, apellidos, nombre de usuario, correo y contraseña. Lo valida
 - **Contraseña**: la regla está en `AppServiceProvider`. En producción pide al menos 12
   caracteres, con mayúsculas, minúsculas, números y símbolos, y que no aparezca en filtraciones
   conocidas (lo consulta en el servicio Have I Been Pwned, que solo recibe el principio del
-  hash). En los demás entornos basta con 8 caracteres.
+  hash). En los demás entornos basta con 8 caracteres. Se guarda con Argon2id
+  (`config/hashing.php`), que necesita mucha memoria por cada intento: probar contraseñas
+  contra una copia filtrada de la base de datos sale mucho más caro que con bcrypt, el
+  algoritmo por defecto de Laravel.
 
 Las comparaciones sin mayúsculas las hace PostgreSQL con la colación `ignora_mayusculas` (ver
 [el modelo de datos](../base-de-datos/diagrama-entidad-relacion.md#el-correo-el-usuario-y-el-id-de-jugador-no-distinguen-mayúsculas)).

@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!python-scripts
+
+python-scripts/tests
+python-scripts/pytest.toml
+python-scripts/descargas
+python-scripts/logs
+python-scripts/.pytest_cache
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store

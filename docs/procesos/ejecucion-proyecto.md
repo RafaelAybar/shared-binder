@@ -33,7 +33,7 @@ La aplicación web y el ETL necesitan la base de datos en marcha.
 | Herramienta | Versión | Notas |
 | --- | --- | --- |
 | Docker con Compose | Compose v2 o superior | |
-| PHP | 8.5 o superior | Con la extensión `pdo_pgsql`. Con `pcntl`, `composer dev` muestra también los logs en vivo |
+| PHP | 8.6 o superior | Con la extensión `pdo_pgsql`. Con `pcntl`, `composer dev` muestra también los logs en vivo |
 | Composer | 2 | |
 | Node | 26 | Fijado en `mise.toml`: `mise install` |
 | Python | 3.14 o superior | Solo para el ETL, que además necesita acceso a internet |
@@ -117,7 +117,9 @@ proceso:
 | `vite` | `npm run dev` | Servidor de Vite con recarga en caliente |
 
 Teclas útiles: `1`–`9` cambian de pestaña, `r` reinicia el proceso seleccionado, `s` muestra
-toda la salida en un único flujo y `/` busca en ella. Si un proceso se cae, se reinicia solo.
+toda la salida en un único flujo y `/` busca en ella. Si un proceso termina con error después
+de llevar al menos un segundo en marcha, se reinicia solo, hasta 5 veces seguidas. Si falla
+nada más arrancar, no se reinicia: corrige la causa y pulsa `r`.
 Para ver la salida como texto normal, sin panel (por ejemplo, para copiarla), usa
 `php artisan dev --inline`.
 

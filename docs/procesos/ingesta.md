@@ -6,14 +6,18 @@
 flowchart TD
 inicio(Ejecución del script  de Ingesta)
 inicio --> |Descarga y valida datos de | ScryFall[Scryfall]
-inicio --> |Descarga y valida datos de | tcgcsv[tcgcsv]
+inicio -.-> |En el futuro, resto de juegos | tcgcsv[tcgcsv]
 ScryFall --> DatosValidos{¿Los datos son correctos?}
-tcgcsv --> DatosValidos
+tcgcsv -.-> DatosValidos
 DatosValidos -->si(Sí)
 DatosValidos -->no(No)
 no --> error(Genera error con logs en el servidor)
 si --> |Guarda datos en| db[PostgreSQL]
 ```
+
+Hoy solo existe la ingesta de Magic desde Scryfall. tcgcsv es una opción para el resto de
+juegos, que se implementarán en el futuro (ver la comparativa del
+[README](../../README.md#ingesta-de-datos)).
 
 ## Requerimientos
 
@@ -23,8 +27,12 @@ Python 3.14 o superior.
 
 ### Librerías
 
-Pydantic 2.14.3 o superior.
-Pytest 9.2.0 o superior.
+Las versiones están fijadas en `requirements.txt`, que instala lo que necesita el ETL, y en
+`dev-requirements.txt`, que añade las herramientas de desarrollo:
+
+- Pydantic 2.14.4: valida los datos de Scryfall.
+- psycopg 3.3.9 (`psycopg[binary]`): se conecta a PostgreSQL.
+- pytest 9.2.0: ejecuta los tests (solo en `dev-requirements.txt`).
 
 ## Ingesta de Magic: The Gathering (Scryfall)
 
@@ -127,8 +135,8 @@ es un error. Para admitir un acabado nuevo:
 
 Todas las peticiones envían `User-Agent: SharedBinder-ETL/<versión>` y
 `Accept: application/json;q=0.9,*/*;q=0.8`, tal como exige Scryfall. Entre peticiones hay
-una pausa de 1 s, y los errores temporales (429, 5xx, red) se reintentan hasta 3 veces
-respetando la cabecera `Retry-After`.
+una pausa de 1 s, y los errores temporales (429, 5xx, red) se reintentan hasta 2 veces (3
+intentos en total) respetando la cabecera `Retry-After`.
 
 > **macOS**: el Python de python.org no usa los certificados del sistema. Si aparece
 > `CERTIFICATE_VERIFY_FAILED`, ejecuta `Install Certificates.command` (en la carpeta de
@@ -136,12 +144,14 @@ respetando la cabecera `Retry-After`.
 
 ### Tablas
 
-El ETL crea las tablas al arrancar si no existen (`python-scripts/esquema.sql`):
+Las tablas las crea `python-scripts/esquema.sql` si no existen. Lo aplican el ETL al arrancar
+y la migración de Laravel `2026_11_25_174532_setup-inicial-etl.php`, así que existen, vacías,
+desde el primer `php artisan migrate`, aunque el ETL no se haya ejecutado:
 
 - `mtg_sets`: expansiones oficiales cargadas.
 - `mtg_cards`: una fila por impresión e idioma (`id` de Scryfall), con clave ajena a `mtg_sets`.
 
-Crea también el tipo `mtg_finish`, que usan `mtg_cards` y las tablas de los jugadores.
+Crea también el tipo `mtg_finish`, que usa `mtg_cards` y que usarán las tablas de los jugadores.
 
 Si una tabla ya existe pero le faltan columnas, porque se creó con una versión anterior de
 `esquema.sql`, el ETL se detiene al arrancar con un error que dice cuáles. Cómo actualizarla

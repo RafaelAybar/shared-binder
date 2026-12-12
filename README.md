@@ -26,19 +26,23 @@ de Yu-Gi-Oh!), así como el estado de cada carta y fotos de sus dos caras.
 El criterio con el que se dictamina el estado de una carta se corresponde a la [guía de condiciones de una carta de Cardmarket](https://help.cardmarket.com/en/CardCondition)
 
 
-### Lista de juegos coleccionables implementados
+### Lista de juegos coleccionables
+
+De momento solo Magic the Gathering tiene la carga de datos automatizada, desde Scryfall. El resto de juegos se
+implementarán en el futuro.
 
 Las imágenes son más difíciles de conseguir, y además hay un conflicto grave potencialmente con la propiedad
-intelectual dependiendo del juego de cartas y la monetización de esta aplicación.
+intelectual dependiendo del juego de cartas y la monetización de esta aplicación. Un juego tiene acceso a las
+imágenes de forma simple si basta con acceder al catálogo de su fuente de datos, como el de Scryfall en Magic.
 
 | Juego de cartas coleccionables | ¿Tiene automatizada la carga de datos? | ¿Tiene acceso a las imágenes de forma simple?  |
 |:------------------------------:|:--------------------------------------:|:----------------------------------------------:|
-|       Magic the Gathering      |                   Sí                   |                       No                       |
-|            Yu-Gi-Oh!           |                   Sí                   |                       Si                       |
-|        Digimon Card Game       |                   Sí                   |                       No                       |
-|             Gundam             |                   Sí                   |                       No                       |
-|            One Piece           |                   Sí                   |                       No                       |
-|             Pokemon            |                   Sí                   |                       No                       |
+|       Magic the Gathering      |                   Sí                   |                       Sí                       |
+|            Yu-Gi-Oh!           |                   No                   |                       Si                       |
+|        Digimon Card Game       |                   No                   |                       No                       |
+|             Gundam             |                   No                   |                       No                       |
+|            One Piece           |                   No                   |                       No                       |
+|             Pokemon            |                   No                   |                       No                       |
 
 ## Infraestructura y automatización
 
@@ -64,7 +68,7 @@ Se puede obtener el detalle en [Documentación de la ingesta](docs/procesos/inge
 
 ### PHP y versión de Laravel
 
-* Versión de PHP: 8.5 o superior
+* Versión de PHP: 8.6 o superior
 * Versión de Laravel: 13
 
 ### Versión de Node

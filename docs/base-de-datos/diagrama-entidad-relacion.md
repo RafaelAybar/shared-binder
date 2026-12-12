@@ -2,7 +2,8 @@
 
 Tablas del catálogo de cartas y de los jugadores. Hay de tres tipos:
 
-- **Las crea el ETL** a partir de [`python-scripts/esquema.sql`](../../python-scripts/esquema.sql): `mtg_sets` y `mtg_cards`.
+- **Las crea [`python-scripts/esquema.sql`](../../python-scripts/esquema.sql)**: `mtg_sets` y
+  `mtg_cards`. Lo aplican el ETL al arrancar y la migración `2026_11_25_174532_setup-inicial-etl.php`.
 - **La crea Laravel**: `usuarios`, en la migración `0001_01_01_000000_create_users_table.php`.
   Es la tabla `users` de Laravel adaptada: `name` pasa a `nombre`, se añaden `apellidos`,
   `nombre_usuario` y `es_administrador`, las fechas son `timestamptz`, y `email` y
@@ -49,7 +50,7 @@ erDiagram
         text nombre_usuario UK "nick para pedir préstamos, sin distinguir mayúsculas"
         text email UK "sin distinguir mayúsculas"
         text password
-        text remember_token
+        varchar(100) remember_token
     }
 
     juegos {
@@ -276,7 +277,8 @@ Las tablas, las columnas, los tipos enumerados y sus valores tienen nombres en e
 tildes, sin «ñ» y sin otros caracteres especiales. Hay tres excepciones:
 
 - **El catálogo**: `mtg_sets`, `mtg_cards` y el tipo `mtg_finish` usan los nombres de
-  Scryfall, porque son una copia suya. Los crea el ETL y la aplicación no los modifica.
+  Scryfall, porque son una copia suya. Los crea `esquema.sql`, los rellena el ETL y la
+  aplicación no los modifica.
 - **Lo que da por hecho Laravel**: las columnas `id`, `created_at`, `updated_at`, `email`,
   `email_verified_at`, `password` y `remember_token`, y las tablas internas del framework
   (`sessions`, `password_reset_tokens`, `cache`, `jobs`…). El inicio de sesión, la verificación
@@ -295,8 +297,8 @@ Hay tres reglas para las columnas:
   `id_publico`.
 
 Laravel deduce el nombre de la tabla poniendo el del modelo en plural en inglés:
-`MtgCartaPrestamo` daría `mtg_carta_prestamos`. Por eso cada modelo define `$table`, y el
-modelo `User` usa `usuarios`.
+`MtgCartaPrestamo` daría `mtg_carta_prestamos`. Por eso cada modelo indica su tabla con el
+atributo `#[Table]`, como ya hacen `User` (`usuarios`), `MtgSet` y `MtgCard`.
 
 ### Las tablas que apuntan a una carta son de cada juego
 
@@ -363,8 +365,8 @@ CREATE TYPE mtg_parte_mazo AS ENUM ('principal', 'banquillo', 'comandante');
 [guía de condiciones de Cardmarket](https://help.cardmarket.com/en/CardCondition), de peor a
 mejor: Poor, Played, Light Played, Good, Excellent, Near Mint y Mint. Cardmarket usa la misma
 escala en todos los juegos, así que el tipo es común. Los tipos con prefijo `mtg_` son de
-Magic. `mtg_finish` usa los mismos valores que Scryfall y lo crea el ETL en `esquema.sql`,
-porque lo usa `mtg_cards.finishes`; las migraciones de Laravel lo reutilizan.
+Magic. `mtg_finish` usa los mismos valores que Scryfall y lo crea `esquema.sql`, porque lo usa
+`mtg_cards.finishes`; las migraciones de Laravel lo reutilizan.
 
 Un enumerado tiene dos ventajas sobre un texto: rechaza cualquier valor que no esté en la
 lista y ocupa siempre 4 bytes. Además, sus valores se ordenan según la lista: como
@@ -626,7 +628,7 @@ un testigo del pacto, que no tiene validez jurídica por sí mismo.
 `mtg_cards.image_small_url` e `image_small_back_url` apuntan a las imágenes de Scryfall:
 shared-binder guarda el enlace, no la imagen. En los demás juegos, el catálogo tendrá imágenes
 o no según los requisitos legales que se apliquen en España (ver el
-[README](../../README.md#lista-de-juegos-coleccionables-implementados)), y si es posible también
+[README](../../README.md#lista-de-juegos-coleccionables)), y si es posible también
 serán enlaces a terceros.
 
 No son las fotos de las copias prestadas. Esas las hacen los jugadores de sus propias cartas,
@@ -707,8 +709,10 @@ pantalla de la carpeta marca las copias prestadas cruzando los préstamos activo
 - **Los PDF no tienen columna de ruta**: su nombre es fijo (ver
   [Los PDF los firman los dos jugadores por correo y los sella shared-binder](#los-pdf-los-firman-los-dos-jugadores-por-correo-y-los-sella-shared-binder)).
 - **Las cantidades son `smallint`.**
-- **Las columnas van ordenadas por alineación**, como en `esquema.sql`: primero las de 8 bytes,
-  después `uuid`, después las de 4 y 2 bytes, y el texto y `bytea` al final.
+- **Las columnas van ordenadas por alineación**, como en `esquema.sql`: primero las de 8 y 16
+  bytes (`bigint`, `timestamptz` y `uuid`), después las de 4 y 2 bytes, y el texto y `bytea` al
+  final. El orden dentro del primer grupo no deja huecos: el catálogo pone el `uuid` delante, y
+  las tablas de los jugadores, detrás.
 
 ## Restricciones
 
@@ -810,15 +814,16 @@ servirían para borrar cartas del catálogo, y el ETL nunca borra: solo inserta 
 
 El ETL no se ve afectado por las claves ajenas, porque nunca borra cartas.
 
-El ETL crea el tipo `mtg_finish` y las tablas del catálogo, y las tablas de los jugadores
-apuntan a ellos. En una base de datos vacía, la migración de Laravel que cree las tablas
-`mtg_cartas_*` fallaría si el ETL no se ha ejecutado antes. Eso pasa en la primera puesta en
-marcha de [ejecucion-proyecto.md](../procesos/ejecucion-proyecto.md), donde `composer setup`
-migra antes de la carga inicial, y en los tests de Laravel. Por eso esa migración tiene que
-aplicar antes `python-scripts/esquema.sql`, que es idempotente, y así no depende del orden.
+Las tablas de los jugadores apuntan al tipo `mtg_finish` y a las tablas del catálogo, así que
+estos tienen que existir antes de crearlas, aunque el ETL no se haya ejecutado nunca. Pasa en
+la primera puesta en marcha de [ejecucion-proyecto.md](../procesos/ejecucion-proyecto.md),
+donde `composer setup` migra antes de la carga inicial, y en los tests de Laravel. Por eso la
+migración `2026_11_25_174532_setup-inicial-etl.php` aplica `python-scripts/esquema.sql`, que es
+idempotente. Las migraciones que creen las tablas `mtg_cartas_*` tienen que ejecutarse después,
+así que su nombre tiene que llevar una fecha posterior.
 
-La migración tiene que aplicar el fichero dentro de su transacción, que es lo que hace Laravel
-por defecto en PostgreSQL. El fichero empieza tomando un bloqueo que dura hasta el final de la
+La migración aplica el fichero dentro de su transacción, que es lo que hace Laravel por defecto
+en PostgreSQL. El fichero empieza tomando un bloqueo que dura hasta el final de la
 transacción, y así el ETL y la migración no lo aplican a la vez.
 
 Cuando existan esas tablas, ya no se podrá aplicar un cambio de `esquema.sql` borrando

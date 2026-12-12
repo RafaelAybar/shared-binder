@@ -1,7 +1,7 @@
 -- Catálogo de Magic: The Gathering cargado desde Scryfall.
--- Lo ejecutan el ETL en cada arranque y, cuando exista, la migración de Laravel que crea
--- las tablas de los jugadores. Por eso todas las sentencias son idempotentes, y el fichero
--- se ejecuta siempre dentro de una transacción (ver el bloqueo de abajo).
+-- Lo ejecutan el ETL en cada arranque y la migración de Laravel setup-inicial-etl. Por eso
+-- todas las sentencias son idempotentes, y el fichero se ejecuta siempre dentro de una
+-- transacción (ver el bloqueo de abajo).
 -- Requiere PostgreSQL 19 o superior compilado con ICU.
 --
 -- Las columnas usan los nombres de los campos de Scryfall, y created_at/updated_at

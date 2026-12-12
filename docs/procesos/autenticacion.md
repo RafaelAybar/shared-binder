@@ -90,8 +90,14 @@ contenido. Cuando existan las carpetas, el destino será la del jugador.
 - **Enlace para cambiar la contraseña**: uno por minuto para cada cuenta
   (`auth.passwords.users.throttle` en `config/auth.php`).
 
-Al pasar el límite, el formulario avisa en español en el campo del correo, en vez de mostrar la
-página de error 429 de Laravel.
+Al pasar el límite del inicio de sesión o el de `cuentas`, el formulario avisa en español en el
+campo del correo, en vez de mostrar la página de error 429 de Laravel. Los otros dos límites no
+avisan así:
+
+- **Otro enlace de confirmación**: sale la página de error 429 de Laravel, en inglés. Fortify
+  aplica el mismo límite al abrir el enlace del correo.
+- **Enlace para cambiar la contraseña**: no avisa. El formulario responde igual que si lo
+  hubiera enviado (ver [Qué correos tienen cuenta](#qué-correos-tienen-cuenta)).
 
 ## Qué correos tienen cuenta
 

@@ -16,7 +16,9 @@
     description="Escribe tu correo y te enviaremos un enlace para elegir una contraseña nueva."
 >
     {#if status}
-        <p class="mb-4 rounded-lg bg-brand-mist p-3 text-sm" role="status">{status}</p>
+        <p class="mb-4 rounded-lg bg-brand-mist p-3 text-sm" role="status">
+            {status}
+        </p>
     {/if}
 
     <Form {...email.form()} class="flex flex-col gap-5">

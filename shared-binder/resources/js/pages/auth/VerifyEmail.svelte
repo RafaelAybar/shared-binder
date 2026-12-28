@@ -12,7 +12,8 @@
 
 <AuthLayout
     title="Confirma tu correo"
-    description="Te hemos enviado un enlace a {page.props.auth.user?.email}. Ábrelo para confirmar que el correo es tuyo: los préstamos se firman desde él."
+    description="Te hemos enviado un enlace a {page.props.auth.user
+        ?.email}. Ábrelo para confirmar que el correo es tuyo: los préstamos se firman desde él."
 >
     {#if status === 'verification-link-sent'}
         <p class="mb-4 rounded-lg bg-brand-mist p-3 text-sm" role="status">

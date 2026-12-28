@@ -16,7 +16,11 @@
         <div
             class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6"
         >
-            <Link href={home()} class="text-xl" aria-label="Shared Binder: inicio">
+            <Link
+                href={home()}
+                class="text-xl"
+                aria-label="Shared Binder: inicio"
+            >
                 <AppLogo />
             </Link>
             <nav class="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -28,7 +32,9 @@
                     </Link>
                 {:else}
                     <Link href={login()} class="link">Iniciar sesión</Link>
-                    <Link href={register()} class="btn-primary">Crear cuenta</Link>
+                    <Link href={register()} class="btn-primary">
+                        Crear cuenta
+                    </Link>
                 {/if}
             </nav>
         </div>
@@ -53,7 +59,8 @@
             class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-brand-muted sm:px-6"
         >
             <p>
-                Los datos y las imágenes de las cartas de Magic: The Gathering son de
+                Los datos y las imágenes de las cartas de Magic: The Gathering
+                son de
                 <a href="https://scryfall.com" class="link">Scryfall</a>.
             </p>
             <p>

@@ -10,7 +10,10 @@
 
 <AppHead title="Nueva contraseña" />
 
-<AuthLayout title="Nueva contraseña" description="Elige la contraseña nueva de tu cuenta.">
+<AuthLayout
+    title="Nueva contraseña"
+    description="Elige la contraseña nueva de tu cuenta."
+>
     <Form
         {...update.form()}
         resetOnSuccess={['password', 'password_confirmation']}

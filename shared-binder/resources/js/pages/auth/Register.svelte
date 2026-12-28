@@ -76,6 +76,7 @@
     </Form>
 
     <p class="mt-6 text-sm">
-        ¿Ya tienes cuenta? <Link href={login()} class="link">Inicia sesión</Link>
+        ¿Ya tienes cuenta?
+        <Link href={login()} class="link">Inicia sesión</Link>
     </p>
 </AuthLayout>

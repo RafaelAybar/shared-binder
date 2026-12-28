@@ -12,12 +12,21 @@
 
 <AppHead title="Iniciar sesión" />
 
-<AuthLayout title="Iniciar sesión" description="Entra con tu correo y tu contraseña.">
+<AuthLayout
+    title="Iniciar sesión"
+    description="Entra con tu correo y tu contraseña."
+>
     {#if status}
-        <p class="mb-4 rounded-lg bg-brand-mist p-3 text-sm" role="status">{status}</p>
+        <p class="mb-4 rounded-lg bg-brand-mist p-3 text-sm" role="status">
+            {status}
+        </p>
     {/if}
 
-    <Form {...store.form()} resetOnSuccess={['password']} class="flex flex-col gap-5">
+    <Form
+        {...store.form()}
+        resetOnSuccess={['password']}
+        class="flex flex-col gap-5"
+    >
         {#snippet children({ errors, processing })}
             <FormField
                 label="Correo"
@@ -48,7 +57,8 @@
     <div class="mt-6 flex flex-col gap-2 text-sm">
         <Link href={request()} class="link">¿Has olvidado la contraseña?</Link>
         <p>
-            ¿No tienes cuenta? <Link href={register()} class="link">Crea una</Link>
+            ¿No tienes cuenta?
+            <Link href={register()} class="link">Crea una</Link>
         </p>
     </div>
 </AuthLayout>

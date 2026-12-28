@@ -54,25 +54,37 @@
 <AppHead title="Tu colección TCG, siempre en juego" />
 
 <AppLayout>
-    <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[3fr_2fr] md:py-20">
+    <section
+        class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[3fr_2fr] md:py-20"
+    >
         <div>
-            <p class="text-sm font-semibold tracking-[0.2em] text-brand-muted uppercase">
+            <p
+                class="text-sm font-semibold tracking-[0.2em] text-brand-muted uppercase"
+            >
                 Colección · Préstamos · TCG
             </p>
-            <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+            <h1
+                class="mt-4 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl"
+            >
                 Tu colección TCG, siempre en juego.
             </h1>
             <p class="mt-5 max-w-xl text-lg text-brand-muted">
                 Shared Binder guarda tu colección de cartas y deja constancia de
-                los préstamos entre jugadores: qué cartas, en qué estado y con qué
-                fotos, firmado por los dos.
+                los préstamos entre jugadores: qué cartas, en qué estado y con
+                qué fotos, firmado por los dos.
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
                 {#if user}
-                    <Link href={cardsIndex()} class="btn-primary">Ir al catálogo</Link>
+                    <Link href={cardsIndex()} class="btn-primary">
+                        Ir al catálogo
+                    </Link>
                 {:else}
-                    <Link href={register()} class="btn-primary">Crear cuenta</Link>
-                    <Link href={cardsIndex()} class="btn-secondary">Ver el catálogo</Link>
+                    <Link href={register()} class="btn-primary">
+                        Crear cuenta
+                    </Link>
+                    <Link href={cardsIndex()} class="btn-secondary">
+                        Ver el catálogo
+                    </Link>
                 {/if}
             </div>
         </div>
@@ -88,10 +100,14 @@
 
     <section class="bg-brand-mist">
         <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-            <h2 class="text-3xl font-extrabold tracking-tight">Qué es Shared Binder</h2>
+            <h2 class="text-3xl font-extrabold tracking-tight">
+                Qué es Shared Binder
+            </h2>
             <ul class="mt-8 grid gap-5 md:grid-cols-3">
                 {#each features as feature (feature.title)}
-                    <li class="rounded-2xl border border-brand-line bg-white p-6">
+                    <li
+                        class="rounded-2xl border border-brand-line bg-white p-6"
+                    >
                         <h3 class="text-xl font-semibold">{feature.title}</h3>
                         <p class="mt-2 text-brand-muted">{feature.text}</p>
                     </li>
@@ -101,7 +117,9 @@
     </section>
 
     <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 class="text-3xl font-extrabold tracking-tight">Cómo funciona un préstamo</h2>
+        <h2 class="text-3xl font-extrabold tracking-tight">
+            Cómo funciona un préstamo
+        </h2>
         <ol class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {#each steps as step, index (step.title)}
                 <li class="flex flex-col gap-2">
@@ -117,8 +135,9 @@
             {/each}
         </ol>
         <p class="mt-8 max-w-3xl text-brand-muted">
-            Hasta que firma quien recibe, quien presta puede corregir el préstamo
-            o cancelarlo. Si quien recibe no lo firma en dos semanas, caduca.
+            Hasta que firma quien recibe, quien presta puede corregir el
+            préstamo o cancelarlo. Si quien recibe no lo firma en dos semanas,
+            caduca.
         </p>
     </section>
 
@@ -133,25 +152,51 @@
                 <div class="rounded-2xl border border-brand-line bg-white p-6">
                     <h3 class="text-xl font-semibold">Qué hace</h3>
                     <ul class="mt-3 list-disc space-y-2 pl-5 text-brand-muted">
-                        <li>Deja constancia de qué cartas se prestan, en qué estado, entre quién y cuándo se firma cada paso.</li>
-                        <li>Genera el PDF del préstamo y el de la devolución, con fotos de las dos caras de cada carta.</li>
-                        <li>Sella cada firma, de modo que cualquier cambio posterior en el PDF se detecta.</li>
-                        <li>Envía el PDF firmado a los dos jugadores, que así tienen su propia copia.</li>
+                        <li>
+                            Deja constancia de qué cartas se prestan, en qué
+                            estado, entre quién y cuándo se firma cada paso.
+                        </li>
+                        <li>
+                            Genera el PDF del préstamo y el de la devolución,
+                            con fotos de las dos caras de cada carta.
+                        </li>
+                        <li>
+                            Sella cada firma, de modo que cualquier cambio
+                            posterior en el PDF se detecta.
+                        </li>
+                        <li>
+                            Envía el PDF firmado a los dos jugadores, que así
+                            tienen su propia copia.
+                        </li>
                     </ul>
                 </div>
                 <div class="rounded-2xl border border-brand-line bg-white p-6">
                     <h3 class="text-xl font-semibold">Qué no hace</h3>
                     <ul class="mt-3 list-disc space-y-2 pl-5 text-brand-muted">
-                        <li>No media entre jugadores. Si hay un desacuerdo, como unas cartas que no vuelven, solo deja constancia; se aclara fuera de la aplicación.</li>
-                        <li>No tiene validez jurídica por sí mismo. Es una firma electrónica simple, que sirve como prueba pero no equivale a firmar con un certificado cualificado, como el de la FNMT.</li>
-                        <li>No enseña tu colección a nadie sin tu permiso: tu carpeta es privada hasta que la haces pública.</li>
+                        <li>
+                            No media entre jugadores. Si hay un desacuerdo, como
+                            unas cartas que no vuelven, solo deja constancia; se
+                            aclara fuera de la aplicación.
+                        </li>
+                        <li>
+                            No tiene validez jurídica por sí mismo. Es una firma
+                            electrónica simple, que sirve como prueba pero no
+                            equivale a firmar con un certificado cualificado,
+                            como el de la FNMT.
+                        </li>
+                        <li>
+                            No enseña tu colección a nadie sin tu permiso: tu
+                            carpeta es privada hasta que la haces pública.
+                        </li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2">
+    <section
+        class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2"
+    >
         <div>
             <h2 class="text-3xl font-extrabold tracking-tight">Juegos</h2>
             <p class="mt-4 text-lg">
@@ -174,9 +219,13 @@
             </p>
             <div class="mt-5">
                 {#if user}
-                    <Link href={cardsIndex()} class="btn-primary">Ir al catálogo</Link>
+                    <Link href={cardsIndex()} class="btn-primary">
+                        Ir al catálogo
+                    </Link>
                 {:else}
-                    <Link href={register()} class="btn-primary">Crear cuenta</Link>
+                    <Link href={register()} class="btn-primary">
+                        Crear cuenta
+                    </Link>
                 {/if}
             </div>
         </div>

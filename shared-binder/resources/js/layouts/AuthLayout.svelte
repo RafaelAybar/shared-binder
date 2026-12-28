@@ -14,7 +14,11 @@
 <div
     class="flex min-h-screen flex-col items-center justify-center bg-brand-mist px-4 py-10 text-brand-navy"
 >
-    <Link href={home()} class="mb-8 text-3xl" aria-label="Shared Binder: inicio">
+    <Link
+        href={home()}
+        class="mb-8 text-3xl"
+        aria-label="Shared Binder: inicio"
+    >
         <AppLogo />
     </Link>
     <main

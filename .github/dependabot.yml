@@ -1,6 +1,14 @@
 version: 2
 
 updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Madrid"
+
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
@@ -24,4 +32,3 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Europe/Madrid"
-
